@@ -12,6 +12,7 @@ export default function Mapa({ setPage }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const currentUserId = JSON.parse(localStorage.getItem("user"))?.id ?? null;
+  const isAuthenticated = Boolean(localStorage.getItem("token"));
 
   useEffect(() => {
     let active = true;
@@ -151,9 +152,16 @@ export default function Mapa({ setPage }) {
               fontWeight: 600,
               fontSize: "13px",
             }}
-            onClick={() => setPage("collection-points")}
+            onClick={() => {
+              if (!isAuthenticated) {
+                localStorage.setItem("lastPage", "collection-points");
+                setPage("login");
+                return;
+              }
+              setPage("collection-points");
+            }}
           >
-            + Cadastrar ponto de coleta
+            + {isAuthenticated ? "Cadastrar ponto de coleta" : "Entrar para cadastrar"}
           </button>
           <button
             style={{
@@ -166,9 +174,16 @@ export default function Mapa({ setPage }) {
               fontWeight: 600,
               fontSize: "13px",
             }}
-            onClick={() => setPage("recycling-dashboard")}
+            onClick={() => {
+              if (!isAuthenticated) {
+                localStorage.setItem("lastPage", "recycling-dashboard");
+                setPage("login");
+                return;
+              }
+              setPage("recycling-dashboard");
+            }}
           >
-            ♻️ Dashboard de Reciclagem
+            ♻️ {isAuthenticated ? "Dashboard de Reciclagem" : "Entrar para reciclar"}
           </button>
         </div>
 

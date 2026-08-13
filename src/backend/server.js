@@ -27,7 +27,23 @@ app.use("/api", uploadRoutes);
 app.use("/api", statsRoutes);
 app.use("/api", notificationsRoutes);
 
-app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.get("/health", (_req, res) => res.json({ success: true, status: "ok" }));
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "Rota não encontrada.",
+    path: req.originalUrl,
+  });
+});
+
+app.use((error, _req, res, _next) => {
+  console.error("Erro da API:", error);
+  res.status(500).json({
+    success: false,
+    message: "Erro interno do servidor.",
+  });
+});
 
 const PORT = 3001;
 
