@@ -9,8 +9,10 @@ import CollectionPoints from "./pages/CollectionPoints";
 import UserSettings from "./pages/UserSettings";
 import RecyclingDashboard from "./pages/RecyclingDashboard";
 
+const protectedPages = ["collection-points", "recycling-dashboard", "settings", "ranking"];
+
 function App() {
-  const [page, setPage] = useState("login");
+  const [page, setPage] = useState("home");
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -19,7 +21,7 @@ function App() {
       const lastPage = localStorage.getItem("lastPage");
 
       if (!token) {
-        setPage("login");
+        setPage("home");
         setIsLoading(false);
         return;
       }
@@ -49,6 +51,14 @@ function App() {
   }, []);
 
   const handleSetPage = (newPage) => {
+    const token = localStorage.getItem("token");
+
+    if (protectedPages.includes(newPage) && !token) {
+      localStorage.setItem("lastPage", newPage);
+      setPage("login");
+      return;
+    }
+
     setPage(newPage);
 
     if (

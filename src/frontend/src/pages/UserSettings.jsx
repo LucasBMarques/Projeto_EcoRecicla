@@ -410,7 +410,7 @@ export default function UserSettings({ setPage }) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       localStorage.removeItem("lastPage");
-      setPage("login");
+      setPage("home");
     }
   };
 
@@ -436,7 +436,7 @@ export default function UserSettings({ setPage }) {
       localStorage.removeItem("user");
       localStorage.removeItem("lastPage");
       alert("Conta excluída com sucesso");
-      setPage("login");
+      setPage("home");
     } catch (error) {
       console.error("Erro ao excluir conta:", error);
       alert("Erro ao excluir conta");

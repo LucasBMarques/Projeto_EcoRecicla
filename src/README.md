@@ -29,6 +29,19 @@ src/
 
 ---
 
+## 🎯 Objetivo do MVP para Hackathon
+
+Este MVP foi pensado para demonstrar o valor do EcoRecicla em uma apresentação rápida e clara:
+
+- mostrar a proposta de solução para desafios de reciclagem e consumo consciente;
+- facilitar a visualização de impacto ambiental em tempo real;
+- destacar a experiência do usuário e a simplicidade de uso;
+- manter a navegação e os fluxos de cadastro, login e dashboard muito fáceis de demonstrar em cena.
+
+A abordagem atual prioriza a prova de valor e a apresentação do produto antes de aprofundar foco em segurança produtiva e hardening operacional.
+
+---
+
 ## 🖥️ Frontend
 
 Desenvolvido com **React 19 + Vite 8**.
@@ -83,6 +96,15 @@ Desenvolvido com **React 19 + Vite 8**.
 | `react-leaflet` | ^5.0.0 | Componentes React para Leaflet |
 | `vite` | ^8.0.0 | Bundler e servidor de desenvolvimento |
 
+### UX e responsividade
+
+A interface foi pensada para manter uma apresentação clara em desktop, tablet e celular, com foco em:
+
+- textos diretos e objetivos;
+- feedback visual em ações de cadastro e registro;
+- acessibilidade básica em formulários e botões;
+- experiência que funciona bem em demos rápidas do Hackathon.
+
 ---
 
 ## ⚙️ Backend
@@ -116,6 +138,29 @@ GET /health → { "status": "ok" }
 | `mysql2` | ^3.19.1 | Conexão com banco de dados MySQL |
 | `multer` | ^2.1.1 | Upload de arquivos |
 | `nodemon` | ^3.1.14 | Reinicialização automática em desenvolvimento |
+
+### Padronização de respostas da API
+
+A API usa respostas do tipo JSON com estrutura simples e previsível em cenários de erro e sucesso:
+
+```json
+{
+  "success": true,
+  "message": "Mensagem retornada",
+  "data": { ... }
+}
+```
+
+Para rotas ainda em evolução, o backend também retorna erro padronizado em caso de rota inexistente ou falha interna:
+
+```json
+{
+  "success": false,
+  "message": "Erro interno do servidor."
+}
+```
+
+> Essa padronização foi aplicada como ajuste de apresentação e manutenção, sem introduzir complexidade de autenticação ou segurança de produção no escopo atual do Hackathon.
 
 ### Configuração do banco (`src/backend/config/db.js`)
 

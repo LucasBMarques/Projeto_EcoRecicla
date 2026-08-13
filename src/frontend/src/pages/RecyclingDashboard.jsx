@@ -497,10 +497,131 @@ export default function RecyclingDashboard({ setPage }) {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f4f7f4", fontFamily: "'Segoe UI', sans-serif", padding: "24px 28px" }}>
+    <div className="recycling-shell">
       <style>{`
         @keyframes slideInRight { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
         @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+
+        .recycling-shell {
+          min-height: 100vh;
+          background: #f4f7f4;
+          font-family: 'Segoe UI', sans-serif;
+          padding: 24px 28px;
+        }
+
+        .recycling-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 24px;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .recycling-header-title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .recycling-level-card {
+          background: white;
+          border-radius: 12px;
+          padding: 12px 20px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+          min-width: 200px;
+        }
+
+        .recycling-tabs {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 24px;
+          flex-wrap: wrap;
+        }
+
+        .recycling-register-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 380px;
+          gap: 20px;
+          align-items: start;
+          max-width: 1100px;
+        }
+
+        .recycling-card {
+          background: white;
+          border-radius: 16px;
+          padding: 24px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+          margin-bottom: 20px;
+        }
+
+        .recycling-impact-card {
+          background: linear-gradient(135deg, #1b9a3d, #0f6e56);
+          color: white;
+          border-radius: 16px;
+          padding: 24px;
+          box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+          position: sticky;
+          top: 24px;
+        }
+
+        .recycling-form-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-top: 20px;
+        }
+
+        .recycling-page-actions {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 980px) {
+          .recycling-shell {
+            padding: 18px 16px;
+          }
+
+          .recycling-register-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .recycling-impact-card {
+            position: static;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .recycling-header {
+            align-items: flex-start;
+          }
+
+          .recycling-header-title {
+            width: 100%;
+            align-items: flex-start;
+          }
+
+          .recycling-level-card {
+            width: 100%;
+            min-width: 0;
+          }
+
+          .recycling-form-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .recycling-page-actions {
+            width: 100%;
+          }
+
+          .recycling-page-actions > * {
+            flex: 1 1 100%;
+          }
+        }
       `}</style>
 
       <div className="toast-container">
@@ -589,8 +710,8 @@ export default function RecyclingDashboard({ setPage }) {
         </div>
       )}
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div className="recycling-header">
+        <div className="recycling-header-title">
           <span style={{ fontSize: 32 }}>♻️</span>
           <div>
             <h1 style={{ margin: 0, fontSize: 22, color: "#1b5e3f", fontWeight: 700 }}>Registrar Reciclagem</h1>
@@ -598,8 +719,8 @@ export default function RecyclingDashboard({ setPage }) {
           </div>
         </div>
 
-        <div style={{ background: "white", borderRadius: 12, padding: "12px 20px", boxShadow: "0 2px 8px rgba(0,0,0,0.08)", display: "flex", flexDirection: "column", gap: 6, minWidth: 200 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div className="recycling-level-card">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: levelCfg.color }}>{levelCfg.icon} {user?.level ?? "Semente"}</span>
             <span style={{ fontSize: 12, color: "#888" }}>{pts} {levelCfg.next ? `/ ${levelCfg.next}` : ""} pts</span>
           </div>
@@ -613,7 +734,7 @@ export default function RecyclingDashboard({ setPage }) {
         </button>
       </div>
 
-      <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
+      <div className="recycling-tabs">
         <button style={tabBtn("register")} onClick={() => setTab("register")}>✍️ Registrar</button>
         <button style={tabBtn("history")} onClick={() => setTab("history")}>📋 Histórico</button>
         <button style={tabBtn("dashboard")} onClick={() => setTab("dashboard")}>📊 Dashboard</button>
@@ -621,8 +742,8 @@ export default function RecyclingDashboard({ setPage }) {
       </div>
 
       {tab === "register" && (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 380px", gap: 20, alignItems: "start", maxWidth: 1100 }}>
-          <div style={card}>
+        <div className="recycling-register-grid">
+          <div className="recycling-card">
             <h2 style={{ margin: "0 0 20px", color: "#1b5e3f", fontSize: 17 }}>Novo Registro de Reciclagem</h2>
 
             <div style={{ marginBottom: 20 }}>
@@ -647,7 +768,7 @@ export default function RecyclingDashboard({ setPage }) {
             <EducationWidget material={selectedMaterial} />
 
             {selectedMaterial && (
-              <div style={{ marginTop: 20, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+              <div className="recycling-form-grid">
                 <div>
                   <label style={{ fontSize: 12, fontWeight: 700, color: "#555", textTransform: "uppercase", letterSpacing: 0.5, display: "block", marginBottom: 6 }}>Quantidade *</label>
                   <input type="number" min="0.001" step="0.01" value={quantity} onChange={e => setQuantity(e.target.value)} placeholder="Ex: 2.5"
@@ -703,7 +824,7 @@ export default function RecyclingDashboard({ setPage }) {
           </div>
 
           <div>
-            <div style={{ ...card, background: "linear-gradient(135deg, #1b9a3d, #0f6e56)", color: "white", position: "sticky", top: 24 }}>
+            <div className="recycling-impact-card">
               <h3 style={{ margin: "0 0 16px", fontSize: 15, opacity: 0.9 }}>⚡ Impacto em Tempo Real</h3>
               {calculating && <p style={{ opacity: 0.7, fontSize: 13 }}>Calculando...</p>}
               {!preview && !calculating && <p style={{ opacity: 0.6, fontSize: 13 }}>Selecione um material e informe a quantidade para ver o impacto.</p>}
@@ -728,7 +849,7 @@ export default function RecyclingDashboard({ setPage }) {
               )}
             </div>
 
-            <div style={{ ...card, textAlign: "center", padding: "16px 20px" }}>
+            <div className="recycling-card" style={{ textAlign: "center", padding: "16px 20px" }}>
                 <p style={{ margin: 0, fontSize: 13, color: "#888" }}>
                   Seus registros ficam na aba{" "}
                   <button onClick={() => setTab("history")} style={{ background: "none", border: "none", color: "#1b9a3d", fontWeight: 700, cursor: "pointer", fontSize: 13, padding: 0 }}>
